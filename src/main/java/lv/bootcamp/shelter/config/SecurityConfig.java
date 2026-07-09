@@ -111,7 +111,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/animals").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
-                .formLogin(Customizer.withDefaults())
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .permitAll()
+                )
                 .httpBasic(Customizer.withDefaults())
                 .logout(Customizer.withDefaults());
 
