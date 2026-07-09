@@ -109,6 +109,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/animals/*/adopt").hasRole("USER")
                         .requestMatchers(HttpMethod.POST, "/api/animals").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/animals").hasRole("ADMIN")
+                        .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
